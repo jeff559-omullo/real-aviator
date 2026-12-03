@@ -69,7 +69,7 @@ class Authentication extends Controller
                         $afterregisterdata = User::where('email', $r->email)->orderBy('id', 'desc')->first();
                         if ($afterregisterdata) {
                             $wallet->userid = $afterregisterdata->id;
-                            $wallet->amount = setting('initial_bonus');
+                            $wallet->amount = '0';
                             if ($wallet->save()) {
                                 $data = array("username" => $afterregisterdata->email, "password" => $r->password, "token" => csrf_token());
                                 $isSuccess = true;
@@ -101,7 +101,7 @@ class Authentication extends Controller
                     $afterregisterdata = User::where('email', $r->email)->orderBy('id', 'desc')->first();
                     if ($afterregisterdata) {
                         $wallet->userid = $afterregisterdata->id;
-                        $wallet->amount = setting('initial_bonus');
+                        $wallet->amount = '0';
                         if ($wallet->save()) {
                             $data = array("username" => $afterregisterdata->email, "password" => $r->password, "token" => csrf_token());
                             $isSuccess = true;
