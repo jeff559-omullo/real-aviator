@@ -10,10 +10,10 @@ return new class extends Migration
     {
         Schema::table('transactions', function (Blueprint $table) {
             if (!Schema::hasColumn('transactions', 'payment_key')) {
-                $table->string('payment_key')->nullable()->unique()->after('transactionno');
+                $table->string('payment_key')->nullable()->unique();
             }
             if (!Schema::hasColumn('transactions', 'wave_transaction_id')) {
-                $table->string('wave_transaction_id')->nullable()->unique()->after('payment_key');
+                $table->string('wave_transaction_id')->nullable()->unique();
             }
         });
     }
