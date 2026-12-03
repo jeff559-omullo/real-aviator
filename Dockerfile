@@ -1,0 +1,23 @@
+FROM php:8.4-cli
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git unzip libzip-dev libonig-dev libicu-dev mariadb-client \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql mbstring intl zip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+COPY . /var/www/html
+
+WORKDIR /var/www/html/laravel
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+WORKDIR /var/www/html
+RUN chmod -R u+rwX laravel/storage laravel/bootstrap/cache
+
+COPY start.sh /usr/local/bin/aviator-start
+RUN chmod +x /usr/local/bin/aviator-start
+
+EXPOSE 10000
+CMD ["/usr/local/bin/aviator-start"]

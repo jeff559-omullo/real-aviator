@@ -1,0 +1,34 @@
+# Laravel environment and secrets
+/laravel/.env
+/laravel/.env.*
+!/laravel/.env.example
+
+# Laravel dependencies and generated assets
+/laravel/vendor/
+/laravel/node_modules/
+/laravel/public/build/
+/laravel/public/hot
+
+# Generated Laravel cache
+/laravel/bootstrap/cache/*.php
+
+# Runtime files
+/laravel/storage/logs/*.log
+/laravel/storage/framework/cache/data/*
+/laravel/storage/framework/sessions/*
+/laravel/storage/framework/views/*
+
+# Uploaded files - do not commit user uploads
+/laravel/storage/app/public/*
+
+# Local development files
+.DS_Store
+*.log
+*.tmp
+
+# Local database dump containing user information
+/db.sql
+
+# Unused currency reference files
+/currency_source.txt
+/rupee.txt
