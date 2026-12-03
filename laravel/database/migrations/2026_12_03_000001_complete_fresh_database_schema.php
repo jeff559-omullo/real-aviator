@@ -25,13 +25,15 @@ return new class extends Migration
                 ['category' => 'max_bet_amount', 'value' => '3000000', 'status' => '1', 'created_at' => null, 'updated_at' => null],
                 ['category' => 'initial_bonus', 'value' => '50', 'status' => '1', 'created_at' => null, 'updated_at' => null],
                 ['category' => 'min_withdrawal', 'value' => '2000', 'status' => '1', 'created_at' => null, 'updated_at' => null],
-                ['category' => 'min_recharge', 'value' => '100', 'status' => '1', 'created_at' => null, 'updated_at' => null],
+                ['category' => 'min_recharge', 'value' => '10', 'status' => '1', 'created_at' => null, 'updated_at' => null],
                 ['category' => 'start_range_game_timer', 'value' => '1', 'status' => '1', 'created_at' => null, 'updated_at' => null],
                 ['category' => 'end_range_game_timer', 'value' => '32', 'status' => '1', 'created_at' => null, 'updated_at' => null],
                 ['category' => 'level1commission', 'value' => '1', 'status' => '1', 'created_at' => null, 'updated_at' => null],
                 ['category' => 'level2commission', 'value' => '1', 'status' => '1', 'created_at' => null, 'updated_at' => null],
                 ['category' => 'level3commission', 'value' => '1', 'status' => '1', 'created_at' => null, 'updated_at' => null],
             ]);
+        } else {
+            DB::table('settings')->where('category', 'min_recharge')->update(['value' => '10']);
         }
     }
 
