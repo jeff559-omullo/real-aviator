@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/aviatoradmin/assets/css/style.css">
     <!-- End layout styles -->
     <link rel="shortcut icon" href="/images/logo.png" />
-    <link rel="stylesheet" href="{{ asset('vendor/izitoast/css/iziToast.min.css') }}">
+    <link rel="stylesheet" href="/vendor/izitoast/css/iziToast.min.css">
   </head>
   <body>
     <div class="container-scroller">
@@ -58,10 +58,10 @@
     </div>
     <!-- container-scroller -->
     <!--====== Plugin js ======-->
-    <script src="{{ asset('vendor/jquery/jquery-3.6.1.min.js') }}"></script>
+    <script src="/vendor/jquery/jquery-3.6.1.min.js"></script>
     <script src="/aviatoradmin/assets/vendors/js/vendor.bundle.base.js"></script>
-    <script src="{{ asset('vendor/jquery-validation/dist/jquery.validate.min.js') }}"></script>
-    <script src="{{ asset('vendor/izitoast/js/iziToast.min.js') }}"></script>
+    <script src="/vendor/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="/vendor/izitoast/js/iziToast.min.js"></script>
 
     <!-- plugins:js -->
     <!-- endinject -->
@@ -80,7 +80,7 @@
         });
         $("#loginadmin").validate({
             submitHandler: function(form) {
-                apex("POST", "{{url('auth/admin/login')}}", new FormData(form), form, "/admin/dashboard", "#");
+                apex("POST", "/auth/admin/login", new FormData(form), form, "/admin/dashboard", "#");
             }
         });
     </script>
