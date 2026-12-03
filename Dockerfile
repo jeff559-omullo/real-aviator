@@ -12,12 +12,12 @@ COPY . /var/www/html
 
 WORKDIR /var/www/html/laravel
 RUN mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs \
-    && chmod -R ug+rwX bootstrap/cache storage
+    && chmod -R a+rwX bootstrap/cache storage
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
 WORKDIR /var/www/html
 RUN mkdir -p laravel/bootstrap/cache laravel/storage/framework/cache laravel/storage/framework/sessions laravel/storage/framework/views laravel/storage/logs \
-    && chmod -R ug+rwX laravel/storage laravel/bootstrap/cache
+    && chmod -R a+rwX laravel/storage laravel/bootstrap/cache
 
 COPY start.sh /usr/local/bin/aviator-start
 RUN chmod +x /usr/local/bin/aviator-start
